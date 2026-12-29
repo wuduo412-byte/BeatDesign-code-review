@@ -1,0 +1,103 @@
+/* Local Chinese workspace comparison. Font files are unmodified Xiaomi WOFF2.
+   The ranges only select Chinese UI glyphs; Latin, digits and kana use the
+   existing fonts. The files are requested only when the trial is enabled. */
+@font-face {
+  font-family: "BeatDesign MiSans Preview";
+  src: url("/local-font-preview/MiSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF01-FF60, U+FFE0-FFE6, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "BeatDesign MiSans Preview";
+  src: url("/local-font-preview/MiSans-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF01-FF60, U+FFE0-FFE6, U+20000-2FA1F;
+}
+
+@font-face {
+  font-family: "BeatDesign MiSans Preview";
+  src: url("/local-font-preview/MiSans-Demibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF01-FF60, U+FFE0-FFE6, U+20000-2FA1F;
+}
+
+html[data-beat-misans-preview][lang="zh"] {
+  --beat-original-zh-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+  --beat-preview-zh-ui: "BeatDesign MiSans Preview", var(--beat-original-zh-ui);
+  --beat-preview-original-body: var(--font-noto-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+html[data-beat-misans-preview][lang="zh"] body {
+  font-family: "BeatDesign MiSans Preview", var(--beat-preview-original-body);
+}
+
+html[data-beat-misans-preview][lang="zh"] .beat-product-shell {
+  --beat-font-ui: var(--beat-preview-zh-ui);
+  --beat-font-display: var(--beat-preview-zh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-beat-misans-preview][lang="zh"] .beat-product-shell h1 {
+  font-size: clamp(22px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html[data-beat-misans-preview][lang="zh"] .beat-composer textarea {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+html[data-beat-misans-preview][lang="zh"] [data-beatapi-composer] textarea {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  html[data-beat-misans-preview][lang="zh"] [data-beatapi-composer] textarea {
+    font-size: 15px;
+    line-height: 1.67;
+  }
+}
+
+html[data-beat-misans-preview][lang="zh"] .beat-composer select,
+html[data-beat-misans-preview][lang="zh"] .beat-composer [role="option"] {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+html[data-beat-misans-preview][lang="zh"] [data-beatapi-composer] [role="option"],
+html[data-beat-misans-preview][lang="zh"] .beat-composer-options :is(button, p, label, select),
+html[data-beat-misans-preview][lang="zh"] [data-canvas-connection-menu] button {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+html[data-beat-misans-preview][lang="zh"] .beat-product-shell button:not([role="option"]):not(.beat-composer-options button) {
+  font-weight: 500;
+}
+
+/* User-authored node content keeps its original font family and sizing. */
+html[data-beat-misans-preview][lang="zh"] .react-flow__node textarea {
+  font-family: var(--beat-original-zh-ui);
+  font-variant-numeric: normal;
+}
+
+html[data-beat-misans-preview][lang="zh"] [data-workspace-node-label] {
+  font-weight: 500 !important; /* The node renderer supplies its default weight inline. */
+}
+
+@media (max-width: 900px) {
+  html[data-beat-misans-preview][lang="zh"] .beat-composer textarea {
+    max-height: 88px;
+  }
+}

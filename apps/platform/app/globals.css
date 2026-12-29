@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "../src/components/liquid-glass/controls.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark mode is driven by [data-theme="dark"] on <html>, not a class. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+
+  /* shadcn semantic tokens */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand extras (no shadcn collision) */
+  --color-brand: var(--brand);
+  --color-brand-press: var(--brand-press);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-inset: var(--inset);
+  --color-positive: var(--positive);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-card: var(--r-card);
+  --radius-thumb: var(--r-thumb);
+  --radius-pill: var(--r-pill);
+}
+
+/* ---------- Light (default): mid-gray canvas + blue accent ---------- */
+:root {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-sans);
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 0.75rem; /* 12px control radius */
+
+  /* shadcn tokens mapped to the palette */
+  --background: #e9e9ec;
+  --foreground: #17171a;
+  --card: #fbfbfc;
+  --card-foreground: #17171a;
+  --popover: #fbfbfc;
+  --popover-foreground: #17171a;
+  --primary: #2f7fd0; /* the single BLUE accent (design import) */
+  --primary-foreground: #ffffff;
+  --secondary: #dcdce1; /* segmented track */
+  --secondary-foreground: #17171a;
+  --muted: #e2e2e6;
+  --muted-foreground: #63636b;
+  --accent: #e2e2e6; /* subtle hover surface — neutral, NOT violet */
+  --accent-foreground: #17171a;
+  --destructive: #e5484d;
+  --border: #dcdce1;
+  --input: #dcdce1;
+  --ring: #2f7fd0;
+
+  /* Semantic tokens */
+  --bg: #e9e9ec;
+  --brand: #2f7fd0;
+  --brand-ink: #ffffff;
+  --brand-press: #1e6dbd;
+  --ink: #17171a;
+  --sub: #63636b;
+  --faint: #8a8a93;
+  --line: #dcdce1;
+  --line-strong: #c9c9d0;
+  --inset: #e2e2e6;
+  --glass: rgba(251, 251, 252, 0.78);
+  --positive: #2f9e44;
+  --positive-ink: #ffffff; /* text ON positive surfaces */
+
+  --r-card: 18px;
+  --r-control: 12px;
+  --r-pill: 980px;
+  --r-thumb: 14px;
+
+  --shadow: 0 10px 40px rgba(23, 23, 26, 0.08), 0 2px 8px rgba(23, 23, 26, 0.04);
+
+  --segmented-track: #dcdce1;
+  --segmented-thumb: #fbfbfc;
+}
+
+/* ---------- Dark ---------- */
+/* Dark: imported from the "Higgsfield Studio" Claude Design file — near-black
+   neutral canvas, BLUE accent (#5aa8f0) with dark-navy ink ON the accent. */
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #141414;
+  --card-foreground: #f5f5f5;
+  --popover: #1c1c1c;
+  --popover-foreground: #f5f5f5;
+  --primary: #5aa8f0;
+  --primary-foreground: #06121f;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #f5f5f5;
+  --muted: #141414;
+  --muted-foreground: #a3a3a3;
+  --accent: #1c1c1c;
+  --accent-foreground: #f5f5f5;
+  --destructive: #ff4d4d;
+  --border: #262626;
+  --input: #262626;
+  --ring: #5aa8f0;
+
+  --bg: #0a0a0a;
+  --brand: #5aa8f0;
+  --brand-press: #7cc0ff;
+  --brand-ink: #06121f; /* text ON brand surfaces (design: dark navy, not white) */
+  --ink: #f5f5f5;
+  --sub: #a3a3a3;
+  --faint: #6b6b6b;
+  --line: #262626;
+  --line-strong: #383838;
+  --inset: #1c1c1c;
+  --glass: rgba(10, 10, 10, 0.72);
+  --positive: #4ade80;
+  --positive-ink: #052e16; /* dark green ink — white on light-green fails contrast */
+
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  --segmented-track: #1c1c1c;
+  --segmented-thumb: #2a2a2a;
+
+  /* Film Studio console overrides (Film Studio.dc: cooler, deeper grays) */
+  --console-bg: #08090a;
+  --console-surface: #151719;
+  --console-surface2: #1d2022;
+  --console-line: #24272a;
+  --console-line2: #33373b;
+  --console-ink: #f2f3f4;
+  --console-sub: #98a0a4;
+  --console-faint: #616870;
+}
+
+/* Infinite logo marquee (landing "trusted by" strip). Track holds two copies
+   of the list; animating -50% loops seamlessly. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* UGC Lab preset art: slow ken-burns drift so static posters feel alive */
+@keyframes ugc-pan {
+  from {
+    transform: scale(1.06) translate(-1.5%, 1%);
+  }
+  to {
+    transform: scale(1.14) translate(1.5%, -1%);
+  }
+}
+.ugc-art img {
+  animation: ugc-pan 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Every enabled button is clickable — restore the pointer Tailwind v4's
+   preflight dropped (the Sign out item felt dead without it). */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* REC-dot blink (design eyebrow pattern) */
+@keyframes rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.animate-rec {
+  animation: rec 1.4s infinite;
+}
+
+/* Film Studio direction console: deeper, cooler surfaces than the app shell
+   (values from the Film Studio design file; vars defined in the dark theme). */
+.film-console {
+  --background: var(--console-bg);
+  --bg: var(--console-bg);
+  --card: var(--console-surface);
+  --popover: var(--console-surface2);
+  --inset: var(--console-surface2);
+  --secondary: var(--console-surface2);
+  --line: var(--console-line);
+  --line-strong: var(--console-line2);
+  --ink: var(--console-ink);
+  --sub: var(--console-sub);
+  --faint: var(--console-faint);
+  background: radial-gradient(130% 90% at 50% -20%, #14171a, var(--console-bg) 62%);
+  color: var(--console-ink);
+}
+.console-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Design-import global chrome */
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink, #fff);
+}
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Tracked-uppercase Archivo overline (the design's eyebrow/label pattern) */
+.hs-overline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

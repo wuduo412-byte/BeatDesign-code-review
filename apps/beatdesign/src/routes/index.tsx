@@ -1,0 +1,29 @@
+import { createFileRoute } from '@tanstack/react-router';
+
+import { ProductionWorkbench } from '@/components/app/production-workbench';
+import { appConfig } from '@/config';
+import { normalizeLocale } from '@/config/locale';
+import { getLocale } from '@/core/workspace-lib/shims/next-intl-server';
+import { m } from '@/paraglide/messages.js';
+
+export const Route = createFileRoute('/')({
+  loader: () => ({ locale: getLocale() }),
+  head: ({ loaderData }) => {
+    const locale = normalizeLocale(loaderData?.locale);
+    return {
+      meta: [
+        { title: m['product.home.metaTitle']({}, { locale }) },
+        {
+          name: 'description',
+          content: m['product.home.metaDescription']({}, { locale }),
+        },
+        { property: 'og:url', content: appConfig.app_url },
+      ],
+    };
+  },
+  component: HomeRouteComponent,
+});
+
+function HomeRouteComponent() {
+  return <ProductionWorkbench />;
+}
